@@ -1,0 +1,20 @@
+# Made up for the demo.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "Delete 1 file"
+msgid_plural "Delete %(count)s files"
+msgstr[0] "Eine Datei löschen"
+msgstr[1] "%(count)s Dateien löschen"
+
+#, python-format
+msgid "Hello %(name)s"
+msgstr "Hallo %(name)s"
+
+#, python-format
+msgid "%(user)s paid %(amount)s"
+msgstr "%(user)s hat %(amount)s bezahlt"

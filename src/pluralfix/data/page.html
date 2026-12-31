@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pluralfix: 21 files, and it says 1</title>
+<style>
+:root{--ink:#17203a;--soft:#59637f;--bg:#eef2ff;--card:#fff;--line:#d3dbf2;--bad:#d1175a;--a:#c9d6ff;--b:#ffe3a6;--c:#bfeadb;--d:#e3cdf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{max-width:940px;margin:auto;padding:34px 20px 60px}
+.tag{font-weight:700;color:var(--bad)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-.03em;margin:6px 0 14px;text-wrap:balance}
+h2{font-size:24px;margin:44px 0 8px;letter-spacing:-.01em}
+p{max-width:64ch;margin:0 0 14px}
+.soft{color:var(--soft);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.tabs button{font:600 15px inherit;font-family:inherit;border:0;border-radius:10px 10px 0 0;padding:10px 16px;background:#dbe3fb;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card)}
+.card{background:var(--card);border-radius:0 12px 12px 12px;padding:22px}
+.dialog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:18px;min-height:86px}
+.num{font-size:58px;font-weight:800;line-height:1;min-width:112px;font-variant-numeric:tabular-nums}
+.press{display:inline-block;background:var(--ink);color:#fff;border-radius:9px;padding:12px 20px;font-size:20px;font-weight:600}
+.press.bad{background:var(--bad)}
+.want{color:var(--soft);font-size:15.5px;flex-basis:100%;margin:0;min-height:24px}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.grid button{border:0;border-radius:5px;padding:6px 0;font:13px/1.2 inherit;font-family:inherit;font-size:13px;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}
+.f0{background:var(--a)}.f1{background:var(--b)}.f2{background:var(--c)}.f3{background:var(--d)}
+.grid .wrong{outline:2.5px solid var(--bad);outline-offset:-2.5px;font-weight:700}
+.grid .on{background:var(--ink);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14.5px;color:var(--soft)}
+.key i{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.list{list-style:none;margin:20px 0 0;padding:0}
+.list li{border-top:1px solid var(--line);padding:12px 0}
+.list b{display:inline-block;color:var(--bad);margin-right:8px}
+.list code{display:block;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.big{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;background:var(--card);border-radius:12px;padding:20px 22px;margin:14px 0}
+.big strong{font-size:52px;line-height:1;color:var(--bad)}
+.big p{margin:0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15.5px;margin:12px 0}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:600;font-size:14px;vertical-align:bottom}
+.group td{font-weight:700;background:#f7f9ff}
+@media(max-width:640px){.grid{grid-template-columns:repeat(11,1fr)}.card{padding:16px}.press{font-size:18px}th,td{padding:8px 7px;font-size:14px}.big{grid-template-columns:1fr}}
+</style>
+<main>
+<div class="tag">pluralfix</div>
+<h1>You picked 21 files. The button says 1.</h1>
+<p>Languages count in different ways. In Russian, 21 takes the same word as 1, so a translator who writes the digit 1 into that text is wrong for 21, 31 and 41. pluralfix reads translation files and lists the exact numbers that go wrong.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="card">
+<div class="dialog" aria-live="polite"><span class="num" id="num"></span><span class="press" id="press"></span><p class="want" id="want"></p></div>
+<div class="grid" id="grid"></div>
+<div class="key" id="key"></div>
+<ul class="list" id="list"></ul>
+</div>
+<p class="soft" style="margin-top:10px">The shop and its translations are made up. Press any number.</p>
+<h2>It happens in real software</h2>
+<div class="big"><strong id="n1"></strong><p id="t1"></p></div>
+<p class="soft" id="t2"></p>
+<h2>Fewer false alarms than comparing the blanks</h2>
+<p class="soft" id="t3"></p>
+<table id="table"></table>
+<p class="soft" id="t4"></p>
+</main>
+<script>
+const D=/*DATA*/null,$=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},num=n=>n.toLocaleString('en');
+let S;
+function show(n){const [f,t,w]=S.rows[n];$('num').textContent=n;$('press').textContent=t;$('press').lang=S.code;$('press').className='press'+(w?' bad':'');$('want').textContent=w?`It should say: ${w}`:'';[...$('grid').children].forEach((b,i)=>b.classList.toggle('on',i===n))}
+function open_(i,start){S=D.shop[i];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+ $('grid').replaceChildren(...S.rows.map(([f,,w],n)=>{const b=el('button',`f${f}${w?' wrong':''}`,n);b.onclick=()=>show(n);return b}));
+ const forms=[...new Set(S.rows.map(r=>r[0]))].sort(),bad=S.rows.filter(r=>r[2]).length;
+ $('key').replaceChildren(...forms.map(f=>{const s=el('span'),k=el('i','f'+f);s.append(k,`form ${f}`);return s}));
+ if(bad){const s=el('span'),k=el('i');k.style.border='2.5px solid var(--bad)';s.append(k,`wrong text: ${bad} of these ${S.rows.length} numbers`);$('key').append(s)}
+ $('list').replaceChildren(...(S.found.length?S.found.map(f=>{const l=el('li');l.append(el('b','',f.words[0].toUpperCase()+f.words.slice(1)),`Line ${f.line}. ${f.text}`);if(f.source)l.append(el('code','',`${f.source}  →  ${f.shown}`));return l}):[el('li','','Nothing found. The text for 1 writes the number as a word, and that is fine, because German uses this form only for 1.')]));
+ show(start??Math.max(0,S.rows.findIndex((r,n)=>r[2]&&n>1)))}
+D.shop.forEach((s,i)=>{const b=el('button','',s.name);b.setAttribute('role','tab');b.onclick=()=>open_(i);$('tabs').append(b)});open_(0);
+const W=D.results.numbers_wagtail,w=D.results.wagtail,j=D.results.django,P=D.results.planted_wagtail;
+$('n1').textContent=W['lost number'];
+$('t1').textContent=`translated texts in Wagtail, a widely used website editor, serve many numbers but don't show the number. ${W['and write the digit 1']} of them write the digit 1. They are in ${W.languages} languages, and Russian and Icelandic have 30 each.`;
+$('t2').textContent=`That is out of ${num(W['plural texts'])} translated texts with a plural. Django has none of these. In Django, ${j['languages whose rule differs']} of ${j['languages in CLDR']} languages have a plural rule that differs from Unicode's language data (CLDR) for some number up to 1,000. That can be a choice, so pluralfix says "differs" and not "wrong".`;
+$('t3').textContent='I put one change at a time into real Wagtail texts, which were not used while building. A plain check asks for exactly the same blanks as in the source. Babel is a well-known translation library with its own check.';
+const T=$('table'),row=(c,x,t='td')=>{const r=el('tr',c);x.forEach(y=>r.append(el(t,'',y)));T.append(r)},pc=(v,k)=>(100*(v[k]||0)/v.cases).toFixed(1)+'%';
+row('',['Share listed','Cases','Babel','Plain check','pluralfix'],'th');
+for(const [g,title] of [['mistake','Mistakes, more is better'],['harmless','Harmless changes, less is better']]){const v=P[g];row('group',[title,num(v.cases),pc(v,'babel'),pc(v,'plain'),pc(v,'pluralfix')]);
+ for(const k of Object.keys(P).filter(k=>k.startsWith(g+':'))){const u=P[k];row('',[k.slice(g.length+2).replace(/^./,x=>x.toUpperCase()),u.cases,pc(u,'babel'),pc(u,'plain'),pc(u,'pluralfix')])}}
+$('t4').textContent=`I wrote the changes and the tool, so real mistakes may be harder. The plain check finds the mistakes just as well. On the real files it lists ${w['texts listed by the plain check']} texts in Wagtail and ${j['texts listed by the plain check']} in Django, and pluralfix lists ${w['texts listed by pluralfix']} and ${j['texts listed by pluralfix']}.`;
+</script>
+</html>

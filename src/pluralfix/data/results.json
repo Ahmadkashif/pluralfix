@@ -1,0 +1,192 @@
+{
+ "django": {
+  "files": 1201,
+  "texts": 78336,
+  "texts listed by pluralfix": 5,
+  "texts listed by the plain check": 86,
+  "languages": 97,
+  "languages in CLDR": 94,
+  "languages whose rule differs": 14,
+  "languages that differ only from a million": 10
+ },
+ "planted_django": {
+  "harmless: a blank used twice": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 150,
+   "babel": 0
+  },
+  "harmless: a number blank written as text": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 150,
+   "babel": 150
+  },
+  "harmless: the number as a word in a form for one number": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 150,
+   "babel": 0
+  },
+  "harmless: two blanks swapped": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 2,
+   "babel": 0
+  },
+  "mistake: a bracket of a blank left out": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake: a name left out": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake: a slip in a blank's name": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 141
+  },
+  "mistake: a space inside a blank": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 149,
+   "babel": 0
+  },
+  "mistake: the letter after a blank left out": {
+   "cases": 150,
+   "pluralfix": 149,
+   "plain": 140,
+   "babel": 17
+  },
+  "mistake: the number written as 1 in a form for many numbers": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake": {
+   "cases": 900,
+   "pluralfix": 899,
+   "plain": 889,
+   "babel": 158
+  },
+  "harmless": {
+   "cases": 600,
+   "plain": 452,
+   "babel": 150
+  }
+ },
+ "planted_wagtail": {
+  "harmless: a blank used twice": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 150,
+   "babel": 0
+  },
+  "harmless: a number blank written as text": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 150,
+   "babel": 150
+  },
+  "harmless: the number as a word in a form for one number": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 147,
+   "babel": 0
+  },
+  "harmless: two blanks swapped": {
+   "cases": 150,
+   "pluralfix": 0,
+   "plain": 1,
+   "babel": 1
+  },
+  "mistake: a bracket of a blank left out": {
+   "cases": 125,
+   "pluralfix": 125,
+   "plain": 125,
+   "babel": 0
+  },
+  "mistake: a name left out": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake: a slip in a blank's name": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 150
+  },
+  "mistake: a space inside a blank": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake: the letter after a blank left out": {
+   "cases": 150,
+   "pluralfix": 149,
+   "plain": 146,
+   "babel": 16
+  },
+  "mistake: the number written as 1 in a form for many numbers": {
+   "cases": 150,
+   "pluralfix": 150,
+   "plain": 150,
+   "babel": 0
+  },
+  "mistake": {
+   "cases": 875,
+   "pluralfix": 874,
+   "plain": 871,
+   "babel": 166
+  },
+  "harmless": {
+   "cases": 600,
+   "plain": 448,
+   "babel": 151
+  }
+ },
+ "wagtail": {
+  "files": 1000,
+  "texts": 67910,
+  "texts listed by pluralfix": 112,
+  "texts listed by the plain check": 196,
+  "languages": 61,
+  "languages in CLDR": 58,
+  "languages whose rule differs": 9,
+  "languages that differ only from a million": 2
+ },
+ "numbers_wagtail": {
+  "plural texts": 2455,
+  "lost number": 112,
+  "and write the digit 1": 69,
+  "languages": 9,
+  "source texts": 30,
+  "by language": {
+   "be": 4,
+   "hr_HR": 7,
+   "is_IS": 30,
+   "lt": 2,
+   "lv": 1,
+   "ru": 30,
+   "sl": 26,
+   "tr": 1,
+   "uk": 11
+  }
+ },
+ "numbers_django": {
+  "plural texts": 4206,
+  "languages": 0,
+  "source texts": 0,
+  "by language": {}
+ }
+}

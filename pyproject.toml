@@ -1,0 +1,25 @@
+[project]
+name = "pluralfix"
+version = "0.1.0"
+description = "Find translations that will use the wrong plural form or lose a name or a number"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = []
+
+[project.scripts]
+pluralfix = "pluralfix.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "babel>=2.16"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pluralfix"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
