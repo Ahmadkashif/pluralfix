@@ -1,0 +1,21 @@
+# Made up for the demo.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#, python-format
+msgid "Delete 1 file"
+msgid_plural "Delete %(count)s files"
+msgstr[0] "Удалить 1 файл"
+msgstr[1] "Удалить %(count)s файла"
+msgstr[2] "Удалить %(count)s файлов"
+
+#, python-format
+msgid "Hello %(name)s"
+msgstr "Привет, %(name)s"
+
+#, python-format
+msgid "%(user)s paid %(amount)s"
+msgstr "%(amount)s: оплата от %(user)s"
